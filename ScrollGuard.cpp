@@ -1,4 +1,4 @@
-// ScrollGuard.cpp (v1.0.0)
+// ScrollGuard.cpp (v1.0.1)
 // Purpose: When your chosen game or app is the foreground window, block
 // mouse-wheel events from scrolling other (inactive) windows on other monitors.
 // Built for games like Arma 3 where mouse-wheel scrolling drives world
@@ -36,10 +36,11 @@
 
 namespace {
 
-constexpr wchar_t kAppVersion[] = L"1.0.0";
+constexpr wchar_t kAppVersion[] = L"1.0.1";
 constexpr wchar_t kTrayWindowClass[] = L"ScrollGuardTrayWnd";
 constexpr UINT kWmTrayIcon = WM_APP + 1;
 constexpr UINT kTrayIconId = 1;
+constexpr UINT kAppIconId = 101;
 constexpr int kHotkeyTogglePause = 1;
 
 constexpr UINT kMenuIdStatus = 1001;
@@ -592,6 +593,23 @@ std::wstring BuildTrayTooltip() {
     return tip;
 }
 
+HICON LoadAppIcon(bool smallIcon) {
+    HINSTANCE hInst = GetModuleHandleW(nullptr);
+    int cx = GetSystemMetrics(smallIcon ? SM_CXSMICON : SM_CXICON);
+    int cy = GetSystemMetrics(smallIcon ? SM_CYSMICON : SM_CYICON);
+    HICON icon = static_cast<HICON>(LoadImageW(
+        hInst,
+        MAKEINTRESOURCEW(kAppIconId),
+        IMAGE_ICON,
+        cx,
+        cy,
+        LR_DEFAULTCOLOR | LR_SHARED));
+    if (!icon) {
+        icon = LoadIconW(nullptr, IDI_APPLICATION);
+    }
+    return icon;
+}
+
 void UpdateTrayIcon(DWORD message) {
     if (!g_trayHwnd) {
         return;
@@ -607,7 +625,7 @@ void UpdateTrayIcon(DWORD message) {
     }
     nid.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP;
     nid.uCallbackMessage = kWmTrayIcon;
-    nid.hIcon = LoadIconW(nullptr, IDI_APPLICATION);
+    nid.hIcon = LoadAppIcon(true);
     std::wstring tip = BuildTrayTooltip();
     wcsncpy_s(nid.szTip, tip.c_str(), _TRUNCATE);
     if (Shell_NotifyIconW(message, &nid)) {
@@ -745,6 +763,8 @@ bool InitTrayWindow() {
     wc.cbSize = sizeof(wc);
     wc.lpfnWndProc = TrayWindowProc;
     wc.hInstance = hInst;
+    wc.hIcon = LoadAppIcon(false);
+    wc.hIconSm = LoadAppIcon(true);
     wc.lpszClassName = kTrayWindowClass;
 
     if (!RegisterClassExW(&wc) && GetLastError() != ERROR_CLASS_ALREADY_EXISTS) {
