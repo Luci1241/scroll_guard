@@ -1,0 +1,32 @@
+#include <winresrc.h>
+
+1 RT_MANIFEST "ScrollGuard.manifest"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     1,0,0,0
+PRODUCTVERSION  1,0,0,0
+FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
+FILEFLAGS       0
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_APP
+FILESUBTYPE     0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName",      "Luci1241"
+            VALUE "FileDescription",  "ScrollGuard - Block inactive-window mouse wheel scrolling"
+            VALUE "FileVersion",      "1.0.0.0"
+            VALUE "InternalName",     "ScrollGuard"
+            VALUE "LegalCopyright",   "Copyright (c) 2025-2026 Luci1241 (MIT License)"
+            VALUE "OriginalFilename", "ScrollGuard.exe"
+            VALUE "ProductName",      "ScrollGuard"
+            VALUE "ProductVersion",   "1.0.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

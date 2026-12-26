@@ -1,0 +1,19 @@
+# Build outputs
+build/
+x64/
+Debug/
+Release/
+*.exe
+*.obj
+*.res
+*.pdb
+*.ilk
+*.iobj
+*.ipdb
+
+# Visual Studio local files
+.vs/
+*.user
+*.suo
+*.slnx
+*.vcxproj*

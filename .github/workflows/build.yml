@@ -1,0 +1,24 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-windows-x64:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build ScrollGuard (x64)
+        shell: cmd
+        run: build.bat
+
+      - name: Upload ScrollGuard.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ScrollGuard-windows-x64
+          path: build/ScrollGuard.exe
